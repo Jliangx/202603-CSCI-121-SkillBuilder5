@@ -93,7 +93,7 @@ public class Grok
      */
     public boolean isDormant()
     {
-        // TODO: replace this line with your code.
+        return state == GrokState.DORMANT;
     }
 
     /*
@@ -102,7 +102,7 @@ public class Grok
      */
     public boolean isWeakened()
     {
-        // TODO: replace this line with your code.
+        return state == GrokState.WEAKENED;
     }
 
     /*
@@ -111,7 +111,7 @@ public class Grok
      */
     public boolean isActive()
     {
-        // TODO: replace this line with your code.
+        return state == GrokState.ACTIVE;
     }
 
     /*
@@ -120,7 +120,7 @@ public class Grok
      */
     public boolean isDefeated()
     {
-        // TODO: replace this line with your code.
+        return state == GrokState.DEFEATED;
     }
 
     // ---------------------------------------------------------------
@@ -145,7 +145,13 @@ public class Grok
      */
     public void takePowerPill(PowerPill pill)
     {
-        // TODO: replace this line with your code.
+        if (state != GrokState.DEFEATED){
+            powerLevel += pill.getPower();
+            if (powerLevel < 20){
+                state =  GrokState.WEAKENED;
+            }
+            else{state = GrokState.ACTIVE;}
+        }
     }
 
     /*
@@ -156,8 +162,21 @@ public class Grok
      * a Grok in ACTIVE has at least 20 power and a single hit
      * reduces power by only 5.
      */
-    public void tookHit()
-    {
-        // TODO: replace this line with your code.
+    public void tookHit() {
+        if (state == GrokState.DEFEATED) {
+            return;
+        }
+
+        setPowerLevel(powerLevel - 5);
+
+        if (state == GrokState.ACTIVE) {
+            if (powerLevel < 20) {
+                state = GrokState.WEAKENED;
+            }
+        } else if (state == GrokState.WEAKENED) {
+            if (powerLevel <= 0) {
+                state = GrokState.DEFEATED;
+            }
+        }
     }
 }
